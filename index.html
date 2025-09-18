@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abdul Rehman - Flutter Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#F37E26',
+                        secondary: '#54C45A'
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-50 text-gray-800">
+    <!-- Progress Bar -->
+    <div id="progress-bar" class="fixed top-0 left-0 h-1 bg-primary z-50 transition-all duration-300"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 bg-white/90 backdrop-blur-md shadow-lg z-40 transition-all duration-300">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="text-2xl font-bold text-primary">maan.dev</div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link text-gray-700 hover:text-primary transition-colors">Home</a>
+                    <a href="#about" class="nav-link text-gray-700 hover:text-primary transition-colors">About</a>
+                    <a href="#skills" class="nav-link text-gray-700 hover:text-primary transition-colors">Skills</a>
+                    <a href="#projects" class="nav-link text-gray-700 hover:text-primary transition-colors">Projects</a>
+                    <a href="#contact" class="nav-link text-gray-700 hover:text-primary transition-colors">Contact</a>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-700 hover:text-primary">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="md:hidden hidden pb-4">
+                <a href="#home" class="block py-2 text-gray-700 hover:text-primary transition-colors">Home</a>
+                <a href="#about" class="block py-2 text-gray-700 hover:text-primary transition-colors">About</a>
+                <a href="#skills" class="block py-2 text-gray-700 hover:text-primary transition-colors">Skills</a>
+                <a href="#projects" class="block py-2 text-gray-700 hover:text-primary transition-colors">Projects</a>
+                <a href="#contact" class="block py-2 text-gray-700 hover:text-primary transition-colors">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center relative overflow-hidden bg-gradient-to-br from-blue-50 to-indigo-100">
+        <!-- Floating Icons -->
+        <div class="floating-icon absolute top-20 left-20 text-primary text-3xl opacity-70">
+            <i class="fab fa-flutter"></i>
+        </div>
+        <div class="floating-icon absolute top-40 right-32 text-secondary text-2xl opacity-70">
+            <i class="fas fa-mobile-alt"></i>
+        </div>
+        <div class="floating-icon absolute bottom-32 left-16 text-primary text-4xl opacity-70">
+            <i class="fab fa-android"></i>
+        </div>
+        <div class="floating-icon absolute bottom-20 right-20 text-secondary text-3xl opacity-70">
+            <i class="fab fa-apple"></i>
+        </div>
+        <div class="floating-icon absolute top-60 left-1/2 text-primary text-2xl opacity-70">
+            <i class="fas fa-code"></i>
+        </div>
+        
+        <div class="container mx-auto px-4 text-center z-10">
+            <div class="hero-content">
+                <div class="mb-8">
+                    <img src="./papubacha.jpg" 
+                         alt="Abdul Rehman" 
+                         class="w-32 h-32 sm:w-40 sm:h-40 rounded-full mx-auto shadow-2xl border-4 border-white object-cover">
+                </div>
+                <h1 class="text-4xl sm:text-6xl font-bold text-gray-800 mb-4">Abdul Rehman</h1>
+                <p class="text-xl sm:text-2xl text-primary font-semibold mb-4">Flutter Developer</p>
+                <p class="text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto mb-8">
+                    Crafting beautiful, high-performance mobile applications with Flutter. 
+                    Bringing ideas to life across iOS and Android platforms.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#projects" class="bg-primary text-white px-8 py-3 rounded-full hover:bg-orange-600 transition-colors font-semibold">
+                        View My Work
+                    </a>
+                    <a href="#contact" class="border-2 border-primary text-primary px-8 py-3 rounded-full hover:bg-primary hover:text-white transition-colors font-semibold">
+                        Get In Touch
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl sm:text-4xl font-bold text-center mb-12 text-gray-800">About Me</h2>
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="about-text">
+                        <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+                            I'm a passionate Flutter developer with over 3 years of experience creating stunning mobile applications. 
+                            My journey began with a fascination for mobile technology and has evolved into expertise in cross-platform development.
+                        </p>
+                        <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+                            I specialize in building scalable, user-friendly mobile apps using Flutter and Dart. 
+                            From concept to deployment, I enjoy every aspect of the development process and strive to deliver 
+                            exceptional user experiences.
+                        </p>
+                        <div class="flex items-center text-primary">
+                            <i class="fas fa-map-marker-alt mr-2"></i>
+                            <span>Lahore, Pakistan</span>
+                        </div>
+                    </div>
+                    <div class="about-image">
+                        <img 
+                        src="./about.jpg" 
+                             alt="Developer workspace" 
+                             class="rounded-lg shadow-xl object-cover">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-3xl sm:text-4xl font-bold text-center mb-12 text-gray-800">Skills & Technologies</h2>
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6 skills-grid">
+                    <div class="skill-card bg-white rounded-xl p-6 text-center shadow-lg hover:shadow-xl transition-shadow 
+            flex flex-col items-center justify-center h-full">
+
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" 
+       class="w-12 h-12 mb-4 fill-current text-[#027bfd]">
+    <path d="M525.5 300.3L387.7 438.1L525.5 576L368 576C331.9 539.9 285.9 493.9 230.1 438.1L368 300.3L525.5 300.3zM368 64L112 320L190.8 398.8L525.5 64L368 64z"/>
+  </svg>
+
+  <h3 class="font-semibold text-gray-800">Flutter</h3>
+</div>
+
+                    <div class="skill-card bg-white rounded-xl p-6 text-center shadow-lg hover:shadow-xl transition-shadow 
+            flex flex-col items-center justify-center h-full">
+
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" 
+       class="w-12 h-12 mb-4 fill-current text-[#01579B]">
+    <path d="M442.6 142.9C439.8 142.8 437 142.7 434.1 142.7L170 142.7L313.2 70.7C320.6 66.3 332 64 343.6 64C357.1 64 373 73.2 380.6 80.8L442.6 142.8L442.6 142.9zM171.3 160.5L434.1 160.5C450.1 160.5 459.5 161.9 469.5 169.8L576 276.2L576 485L496.7 485.7L171.3 160.5zM160.5 437L160.5 174.8L484.3 498.6L485 576L272.8 576L174.7 477.8C163.4 466.5 160.5 462.5 160.5 437zM142.7 169.3L142.7 437C142.7 440.3 142.8 443.3 142.9 446.1L80.9 384.1C70.5 373.3 64 358.3 64 343.6C64 336.8 67.9 326.1 70.7 320L142.7 169.3z"/>
+  </svg>
+
+  <h3 class="font-semibold text-gray-800">Dart</h3>
+</div>
+
+                    <div class="skill-card bg-white rounded-xl p-6 text-center shadow-lg hover:shadow-xl transition-shadow">
+                        <i class="fas fa-fire text-4xl text-orange-500 mb-4"></i>
+                        <h3 class="font-semibold text-gray-800">Firebase</h3>
+                    </div>
+                    <div class="skill-card bg-white rounded-xl p-6 text-center shadow-lg hover:shadow-xl transition-shadow">
+                        <i class="fas fa-server text-4xl text-blue-500 mb-4"></i>
+                        <h3 class="font-semibold text-gray-800">REST API</h3>
+                    </div>
+                    <div class="skill-card bg-white rounded-xl p-6 text-center shadow-lg hover:shadow-xl transition-shadow">
+                        <i class="fab fa-git-alt text-4xl text-red-500 mb-4"></i>
+                        <h3 class="font-semibold text-gray-800">Git</h3>
+                    </div>
+                    <div class="skill-card bg-white rounded-xl p-6 text-center shadow-lg hover:shadow-xl transition-shadow">
+                        <i class="fab fa-android text-4xl text-green-500 mb-4"></i>
+                        <h3 class="font-semibold text-gray-800">Android</h3>
+                    </div>
+                    <div class="skill-card bg-white rounded-xl p-6 text-center shadow-lg hover:shadow-xl transition-shadow">
+                        <i class="fab fa-apple text-4xl text-gray-600 mb-4"></i>
+                        <h3 class="font-semibold text-gray-800">iOS</h3>
+                    </div>
+                    <div class="skill-card bg-white rounded-xl p-6 text-center shadow-lg hover:shadow-xl transition-shadow">
+                        <i class="fas fa-database text-4xl text-purple-500 mb-4"></i>
+                        <h3 class="font-semibold text-gray-800">SQLite</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-3xl sm:text-4xl font-bold text-center mb-12 text-gray-800">Featured Projects</h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 projects-grid">
+                    <div class="project-card bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow overflow-hidden" id="naba-news-project">
+                        <div class="relative image-gallery-container">
+                            <div class="image-gallery">
+                                <img src="./assets/nabaNews/Splash.png" 
+                                     alt="Naba News - Splash Screen" class="w-full gallery-image active" style="height: 28rem;">
+                                <img src="./assets/nabaNews/Categories.png" 
+                                     alt="Naba News - Categories" class="w-full gallery-image" style="height: 28rem;">
+                                <img src="./assets/nabaNews/Search.png" 
+                                     alt="Naba News - Search" class="w-full gallery-image" style="height: 28rem;">
+                                <img src="./assets/nabaNews/translate.png" 
+                                     alt="Naba News - Translate" class="w-full gallery-image" style="height: 28rem;">
+                            </div>
+                            <div class="pagination-dots">
+                                <span class="dot active" data-index="0"></span>
+                                <span class="dot" data-index="1"></span>
+                                <span class="dot" data-index="2"></span>
+                                <span class="dot" data-index="3"></span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2 text-gray-800">Naba News</h3>
+                            <p class="text-gray-600 mb-4">A full-featured news app with user authentication, and real-time news updates.</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-primary/10 text-primary px-2 py-1 rounded text-sm">Flutter</span>
+                                <span class="bg-secondary/10 text-secondary px-2 py-1 rounded text-sm">Firebase</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow overflow-hidden" id="resto-project">
+                        <div class="relative image-gallery-container">
+                            <div class="image-gallery">
+                                <img src="./assets/resto/LOGIN PAGE.png" 
+                                     alt="Resto - Login Page" class="w-full gallery-image active" style="height: 28rem;">
+                                <img src="./assets/resto/ITEM CHOOSING.png" 
+                                     alt="Resto - Item Choosing" class="w-full gallery-image" style="height: 28rem;">
+                                <img src="./assets/resto/RESERVATION SUCCESSFUL.png" 
+                                     alt="Resto - Reservation Successful" class="w-full gallery-image" style="height: 28rem;">
+                                <img src="./assets/resto/REVIEWS AND RATINGS.png" 
+                                     alt="Resto - Reviews and Ratings" class="w-full gallery-image" style="height: 28rem;">
+                            </div>
+                            <div class="pagination-dots">
+                                <span class="dot active" data-index="0"></span>
+                                <span class="dot" data-index="1"></span>
+                                <span class="dot" data-index="2"></span>
+                                <span class="dot" data-index="3"></span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2 text-gray-800">Resto</h3>
+                            <p class="text-gray-600 mb-4">A comprehensive food ordering and restaurant reservation app with reviews and ratings system.</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-primary/10 text-primary px-2 py-1 rounded text-sm">Flutter</span>
+                                <span class="bg-purple-100 text-purple-600 px-2 py-1 rounded text-sm">SQLite</span>
+                                <span class="bg-red-100 text-red-600 px-2 py-1 rounded text-sm">UI/UX</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow overflow-hidden" id="weather-project">
+                        <div class="relative image-gallery-container">
+                            <div class="image-gallery">
+                                <img src="./assets/weatherApp/Home.png" 
+                                     alt="Weather App - Home Screen" class="w-full gallery-image active" style="height: 28rem;">
+                                <img src="./assets/weatherApp/Add.png" 
+                                     alt="Weather App - Add Location" class="w-full gallery-image" style="height: 28rem;">
+                            </div>
+                            <div class="pagination-dots">
+                                <span class="dot active" data-index="0"></span>
+                                <span class="dot" data-index="1"></span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2 text-gray-800">Weather Forecast</h3>
+                            <p class="text-gray-600 mb-4">Beautiful weather app with detailed forecasts, location-based services, and stunning animations.</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-primary/10 text-primary px-2 py-1 rounded text-sm">Flutter</span>
+                                <span class="bg-blue-100 text-blue-600 px-2 py-1 rounded text-sm">OpenWeather API</span>
+                                <span class="bg-green-100 text-green-600 px-2 py-1 rounded text-sm">GPS</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl sm:text-4xl font-bold text-center mb-12 text-gray-800">Get In Touch</h2>
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div class="contact-info">
+                        <h3 class="text-2xl font-bold mb-6 text-gray-800">Let's Work Together</h3>
+                        <p class="text-lg text-gray-600 mb-8">
+                            I'm always excited to work on new projects and collaborate with amazing people. 
+                            Whether you have a project in mind or just want to chat about Flutter development, 
+                            feel free to reach out!
+                        </p>
+                        <div class="space-y-4">
+                            <div class="flex items-center">
+                                <i class="fas fa-envelope text-primary text-xl mr-4"></i>
+                                <span class="text-gray-600">crehman837@gmail.com</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-phone text-primary text-xl mr-4"></i>
+                                <span class="text-gray-600">+92 344 7665386</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-map-marker-alt text-primary text-xl mr-4"></i>
+                                <span class="text-gray-600">Lahore, Pakistan</span>
+                            </div>
+                        </div>
+                    </div>
+                    <form class="contact-form bg-white rounded-xl shadow-lg p-8">
+                        <div class="mb-6">
+                            <label for="name" class="block text-gray-700 font-semibold mb-2">Name</label>
+                            <input type="text" id="name" name="name" required
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-colors">
+                        </div>
+                        <div class="mb-6">
+                            <label for="email" class="block text-gray-700 font-semibold mb-2">Email</label>
+                            <input type="email" id="email" name="email" required
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-colors">
+                        </div>
+                        <div class="mb-6">
+                            <label for="message" class="block text-gray-700 font-semibold mb-2">Message</label>
+                            <textarea id="message" name="message" rows="5" required
+                                      class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-colors resize-none"></textarea>
+                        </div>
+                        <button type="submit" 
+                                class="w-full bg-primary text-white py-3 px-6 rounded-lg hover:bg-orange-600 transition-colors font-semibold">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <div class="flex justify-center space-x-6 mb-6">
+                    <a href="https://www.facebook.com/profile.php?id=61561901632176&sk=about_details" class="text-gray-400 hover:text-primary transition-colors text-2xl">
+                        <i class="fab fa-facebook"></i>
+                    </a>
+                    <a href="http://www.linkedin.com/in/maan-dev" class="text-gray-400 hover:text-primary transition-colors text-2xl">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="mailto:crehman837@gmail.com" class="text-gray-400 hover:text-primary transition-colors text-2xl">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                    <a href="https://github.com/Maan-FlutterDev" class="text-gray-400 hover:text-primary transition-colors text-2xl">
+                        <i class="fab fa-github"></i>
+                    </a>
+                </div>
+                <p class="text-gray-400">
+                    © 2025 Abdul Rehman. Built with ❤️.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

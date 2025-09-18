@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dual Gallery Test</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#F37E26',
+                        secondary: '#54C45A'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-100 p-8">
+    <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl font-bold mb-8 text-center">Dual Image Gallery Test</h2>
+        <p class="text-center mb-8 text-gray-600">Hover over either card to see automatic image cycling!</p>
+        
+        <div class="grid md:grid-cols-2 gap-8">
+            <!-- NabaNews Gallery -->
+            <div class="project-card bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow overflow-hidden" id="naba-news-project">
+                <div class="relative image-gallery-container">
+                    <div class="image-gallery">
+                        <img src="./assets/nabaNews/Splash.png" 
+                             alt="Naba News - Splash Screen" class="w-full gallery-image active" style="height: 28rem;">
+                        <img src="./assets/nabaNews/Categories.png" 
+                             alt="Naba News - Categories" class="w-full gallery-image" style="height: 28rem;">
+                        <img src="./assets/nabaNews/Search.png" 
+                             alt="Naba News - Search" class="w-full gallery-image" style="height: 28rem;">
+                        <img src="./assets/nabaNews/translate.png" 
+                             alt="Naba News - Translate" class="w-full gallery-image" style="height: 28rem;">
+                    </div>
+                    <div class="pagination-dots">
+                        <span class="dot active" data-index="0"></span>
+                        <span class="dot" data-index="1"></span>
+                        <span class="dot" data-index="2"></span>
+                        <span class="dot" data-index="3"></span>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2 text-gray-800">Naba News</h3>
+                    <p class="text-gray-600 mb-4">A full-featured news app with user authentication, and real-time news updates.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="bg-primary/10 text-primary px-2 py-1 rounded text-sm">Flutter</span>
+                        <span class="bg-secondary/10 text-secondary px-2 py-1 rounded text-sm">Firebase</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resto Gallery -->
+            <div class="project-card bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow overflow-hidden" id="resto-project">
+                <div class="relative image-gallery-container">
+                    <div class="image-gallery">
+                        <img src="./assets/resto/LOGIN PAGE.png" 
+                             alt="Resto - Login Page" class="w-full gallery-image active" style="height: 28rem;">
+                        <img src="./assets/resto/ITEM CHOOSING.png" 
+                             alt="Resto - Item Choosing" class="w-full gallery-image" style="height: 28rem;">
+                        <img src="./assets/resto/RESERVATION SUCCESSFUL.png" 
+                             alt="Resto - Reservation Successful" class="w-full gallery-image" style="height: 28rem;">
+                        <img src="./assets/resto/REVIEWS AND RATINGS.png" 
+                             alt="Resto - Reviews and Ratings" class="w-full gallery-image" style="height: 28rem;">
+                    </div>
+                    <div class="pagination-dots">
+                        <span class="dot active" data-index="0"></span>
+                        <span class="dot" data-index="1"></span>
+                        <span class="dot" data-index="2"></span>
+                        <span class="dot" data-index="3"></span>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2 text-gray-800">Resto</h3>
+                    <p class="text-gray-600 mb-4">A comprehensive food ordering and restaurant reservation app with reviews and ratings system.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="bg-primary/10 text-primary px-2 py-1 rounded text-sm">Flutter</span>
+                        <span class="bg-purple-100 text-purple-600 px-2 py-1 rounded text-sm">SQLite</span>
+                        <span class="bg-red-100 text-red-600 px-2 py-1 rounded text-sm">UI/UX</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mt-8 text-center text-sm text-gray-500">
+            <p><strong>Instructions:</strong></p>
+            <p>• Hover over either card to start automatic image cycling</p>
+            <p>• Click on dots to navigate manually</p>
+            <p>• On mobile: swipe left/right to change images</p>
+            <p>• Each gallery works independently</p>
+        </div>
+    </div>
+
+    <script>
+        // Image Gallery Functionality
+        function initImageGallery() {
+            // Initialize gallery for each project that has one
+            const projectIds = ['naba-news-project', 'resto-project'];
+            
+            projectIds.forEach(projectId => {
+                initSingleGallery(projectId);
+            });
+        }
+
+        function initSingleGallery(projectId) {
+            const galleryContainer = document.querySelector(`#${projectId} .image-gallery-container`);
+            
+            if (!galleryContainer) return;
+            
+            const images = galleryContainer.querySelectorAll('.gallery-image');
+            const dots = galleryContainer.querySelectorAll('.dot');
+            let currentIndex = 0;
+            let autoSlideInterval = null;
+            let isHovering = false;
+            
+            // Function to show image at specific index
+            function showImage(index) {
+                // Hide all images
+                images.forEach(img => {
+                    img.classList.remove('active', 'slide-next');
+                });
+                
+                // Hide all dots
+                dots.forEach(dot => {
+                    dot.classList.remove('active');
+                });
+                
+                // Show current image with animation
+                images[index].classList.add('active', 'slide-next');
+                dots[index].classList.add('active');
+                
+                currentIndex = index;
+            }
+            
+            // Function to go to next image
+            function nextImage() {
+                const nextIndex = (currentIndex + 1) % images.length;
+                showImage(nextIndex);
+            }
+            
+            // Function to start auto-sliding
+            function startAutoSlide() {
+                if (autoSlideInterval) clearInterval(autoSlideInterval);
+                
+                autoSlideInterval = setInterval(() => {
+                    if (isHovering) {
+                        nextImage();
+                    }
+                }, 1500); // Change image every 1.5 seconds while hovering
+            }
+            
+            // Function to stop auto-sliding
+            function stopAutoSlide() {
+                if (autoSlideInterval) {
+                    clearInterval(autoSlideInterval);
+                    autoSlideInterval = null;
+                }
+            }
+            
+            // Add click functionality to dots
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    showImage(index);
+                });
+            });
+            
+            // Add hover functionality to the entire project card
+            const projectCard = document.getElementById(projectId);
+            
+            if (projectCard) {
+                projectCard.addEventListener('mouseenter', () => {
+                    isHovering = true;
+                    galleryContainer.classList.add('auto-cycling');
+                    startAutoSlide();
+                });
+                
+                projectCard.addEventListener('mouseleave', () => {
+                    isHovering = false;
+                    galleryContainer.classList.remove('auto-cycling');
+                    stopAutoSlide();
+                });
+            }
+            
+            // Initialize first image
+            showImage(0);
+            
+            // Add touch/swipe support for mobile devices
+            let touchStartX = 0;
+            let touchEndX = 0;
+            
+            galleryContainer.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+            });
+            
+            galleryContainer.addEventListener('touchend', (e) => {
+                touchEndX = e.changedTouches[0].screenX;
+                handleSwipe();
+            });
+            
+            function handleSwipe() {
+                const swipeThreshold = 50;
+                const diff = touchStartX - touchEndX;
+                
+                if (Math.abs(diff) > swipeThreshold) {
+                    if (diff > 0) {
+                        // Swipe left - next image
+                        nextImage();
+                    } else {
+                        // Swipe right - previous image
+                        const prevIndex = currentIndex === 0 ? images.length - 1 : currentIndex - 1;
+                        showImage(prevIndex);
+                    }
+                }
+            }
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            initImageGallery();
+        });
+    </script>
+</body>
+</html>

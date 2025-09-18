@@ -1,0 +1,356 @@
+/* Custom styles for Flutter Developer Portfolio */
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Hide scrollbar but keep functionality */
+body {
+    scrollbar-width: thin;
+    scrollbar-color: #F37E26 #f1f1f1;
+}
+
+body::-webkit-scrollbar {
+    width: 8px;
+}
+
+body::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+body::-webkit-scrollbar-thumb {
+    background: #F37E26;
+    border-radius: 4px;
+}
+
+body::-webkit-scrollbar-thumb:hover {
+    background: #e06d1a;
+}
+
+/* Progress bar animation */
+#progress-bar {
+    width: 0%;
+    transition: width 0.3s ease-out;
+}
+
+/* Floating icons animation */
+.floating-icon {
+    animation: float 6s ease-in-out infinite;
+}
+
+.floating-icon:nth-child(2) {
+    animation-delay: -1s;
+}
+
+.floating-icon:nth-child(3) {
+    animation-delay: -2s;
+}
+
+.floating-icon:nth-child(4) {
+    animation-delay: -3s;
+}
+
+.floating-icon:nth-child(5) {
+    animation-delay: -4s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-20px) rotate(5deg);
+    }
+}
+
+/* Hero section animations */
+.hero-content {
+    opacity: 0;
+    animation: fadeInUp 1s ease-out 0.5s forwards;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Scroll animations */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.slide-in-left {
+    opacity: 0;
+    transform: translateX(-50px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.slide-in-left.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.slide-in-right {
+    opacity: 0;
+    transform: translateX(50px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.slide-in-right.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Skills grid animation */
+.skills-grid .skill-card {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.skills-grid .skill-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Stagger animation for skill cards */
+.skills-grid .skill-card:nth-child(1) { transition-delay: 0.1s; }
+.skills-grid .skill-card:nth-child(2) { transition-delay: 0.2s; }
+.skills-grid .skill-card:nth-child(3) { transition-delay: 0.3s; }
+.skills-grid .skill-card:nth-child(4) { transition-delay: 0.4s; }
+.skills-grid .skill-card:nth-child(5) { transition-delay: 0.5s; }
+.skills-grid .skill-card:nth-child(6) { transition-delay: 0.6s; }
+.skills-grid .skill-card:nth-child(7) { transition-delay: 0.7s; }
+.skills-grid .skill-card:nth-child(8) { transition-delay: 0.8s; }
+
+/* Projects grid animation */
+.projects-grid .project-card {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.projects-grid .project-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Stagger animation for project cards */
+.projects-grid .project-card:nth-child(1) { transition-delay: 0.1s; }
+.projects-grid .project-card:nth-child(2) { transition-delay: 0.2s; }
+.projects-grid .project-card:nth-child(3) { transition-delay: 0.3s; }
+
+/* Contact form animation */
+.contact-form {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.contact-form.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.contact-info {
+    opacity: 0;
+    transform: translateX(-30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.contact-info.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Button hover effects */
+.skill-card:hover {
+    transform: translateY(-5px);
+    transition: transform 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+    transition: transform 0.3s ease;
+}
+
+/* Navbar scroll effect */
+.navbar-scrolled {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+}
+
+/* Mobile responsiveness improvements */
+@media (max-width: 640px) {
+    .floating-icon {
+        display: none;
+    }
+    
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+    
+    .hero-content p {
+        font-size: 1rem;
+    }
+}
+
+/* Custom focus styles */
+input:focus, textarea:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(243, 126, 38, 0.1);
+}
+
+/* Loading states */
+.loading {
+    position: relative;
+    overflow: hidden;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+    0% {
+        left: -100%;
+    }
+    100% {
+        left: 100%;
+    }
+}
+
+/* Image Gallery Styles */
+.image-gallery-container {
+    position: relative;
+    overflow: hidden;
+}
+
+.image-gallery {
+    position: relative;
+    width: 100%;
+    height: 28rem; /* Increased to 28rem for even better visibility */
+}
+
+.gallery-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+    object-fit: contain;
+    background-color: #f8f9fa;
+}
+
+.gallery-image.active {
+    opacity: 1;
+}
+
+/* Pagination dots */
+.pagination-dots {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 10;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid rgba(255, 255, 255, 0.8);
+}
+
+.dot.active {
+    background-color: #F37E26;
+    border-color: #F37E26;
+    transform: scale(1.2);
+}
+
+.dot:hover {
+    background-color: rgba(243, 126, 38, 0.8);
+    transform: scale(1.1);
+}
+
+/* Auto-cycling animation */
+.image-gallery-container.auto-cycling .gallery-image {
+    animation-duration: 0.5s;
+    animation-timing-function: ease-in-out;
+}
+
+@keyframes slideNext {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.gallery-image.slide-next {
+    animation: slideNext 0.5s ease-in-out;
+}
+
+/* Enhanced hover effects for project cards with galleries */
+.project-card:hover .image-gallery-container {
+    transform: scale(1.02);
+    transition: transform 0.3s ease;
+}
+
+.project-card:hover .pagination-dots {
+    opacity: 1;
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+    .image-gallery {
+        height: 22rem; /* Slightly smaller on mobile but still large */
+    }
+    
+    .pagination-dots {
+        bottom: 8px;
+        gap: 6px;
+    }
+    
+    .dot {
+        width: 8px;
+        height: 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    .image-gallery {
+        height: 18rem; /* Smaller on very small screens but still decent size */
+    }
+}
